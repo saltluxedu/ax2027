@@ -434,7 +434,7 @@
 
       <div class="card" data-field="industry">
         <label for="f-industryMajor" class="qTitle">주요 업종<span class="req">*</span></label>
-        <p id="f-industry-hint" class="hint">사업자등록증 기준 주된 업종을 골라 주십시오. (통계청 한국표준산업분류 제11차)</p>
+        <p id="f-industry-hint" class="hint">사업자등록증 기준 주된 업종을 골라 주십시오. 헷갈리면 가장 가까운 업종을 골라 주십시오. (통계청 한국표준산업분류 제11차)</p>
         <div class="answer">
           <select id="f-industryMajor" class="empty" aria-describedby="f-industry-hint">
             <option value="">업종 선택</option>
@@ -665,7 +665,7 @@
   const majorSel = $('#f-industryMajor'), subSel = $('#f-industrySub');
   INDUSTRY_MAJOR.forEach(n => majorSel.add(new Option(n, n)));
   majorSel.add(new Option(OTHER, OTHER));
-  INDUSTRY_MANUFACTURING.forEach((n, i) => subSel.add(new Option(`${10 + i}. ${n}`, n)));
+  INDUSTRY_MANUFACTURING.forEach(n => subSel.add(new Option(n, n)));
   subSel.addEventListener('change', () => subSel.classList.toggle('empty', !subSel.value));
   majorSel.addEventListener('change', () => {
     const v = majorSel.value;
