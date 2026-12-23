@@ -228,6 +228,7 @@
     .submitRow { flex-direction: row; align-items: center; }
     .submit { width: auto; min-width: 200px; }
     .optionsGrid { grid-template-columns: repeat(2, 1fr); }
+    .optionsGrid3 { grid-template-columns: repeat(3, 1fr); }
     .giftArt { width: 120px; height: 120px; }
   }
   @media (min-width: 900px) {
@@ -462,7 +463,7 @@
       <div class="pair">
         <div class="card" data-field="employees">
           <label for="f-employees" class="qTitle">상시근로자수<span class="req">*</span></label>
-          <p id="f-employees-hint" class="hint">고용보험 가입자 기준 · 정확히 모르시면 대략적인 인원도 괜찮습니다.</p>
+          <p id="f-employees-hint" class="hint">4대보험에 가입한 직원 수 기준</p>
           <div class="answer"><div class="unit"><input id="f-employees" name="employees" type="text" inputmode="numeric" placeholder="0" maxlength="6" aria-describedby="f-employees-hint">명</div></div>
         </div>
         <div class="card" data-field="trainees">
@@ -470,26 +471,49 @@
           <div class="answer"><div class="unit"><input id="f-trainees" name="trainees" type="text" inputmode="numeric" placeholder="0" maxlength="6">명</div></div>
         </div>
       </div>
+
+      <fieldset class="card" data-field="trainingExp" aria-describedby="f-trainingExp-hint">
+        <legend class="qTitle">사업주훈련 참여 경험<span class="req">*</span></legend>
+        <p id="f-trainingExp-hint" class="hint">고용보험 환급을 받는 직원 교육(사업주훈련)을 해 본 적이 있는지 골라 주십시오.</p>
+        <div class="answer"><div class="options optionsGrid3" id="trainingExpOptions"></div></div>
+      </fieldset>
     </section>
 
     <!-- 섹션 2 -->
     <section class="section" aria-labelledby="s2-title">
       <div class="sectionHead"><div class="sectionStep">섹션 2 / 4</div><div class="sectionBody"><h2 id="s2-title">AX 교육 훈련 희망 분야</h2></div></div>
-      <fieldset class="card" data-field="fields" aria-describedby="f-fields-hint">
-        <legend class="qTitle">희망하는 분야를 모두 선택해 주십시오.<span class="req">*</span></legend>
-        <p id="f-fields-hint" class="hint">복수 선택 가능</p>
+
+      <fieldset class="card" data-field="jobs" aria-describedby="f-jobs-hint">
+        <legend class="qTitle">교육이 필요한 직무를 모두 선택해 주십시오.<span class="req">*</span></legend>
+        <p id="f-jobs-hint" class="hint">복수 선택 가능</p>
+        <div class="answer"><div class="options optionsGrid" id="jobOptions"></div></div>
+      </fieldset>
+
+      <fieldset class="card" data-field="topics" aria-describedby="f-topics-hint">
+        <legend class="qTitle">관심 있는 교육 주제를 모두 선택해 주십시오.<span class="req">*</span></legend>
+        <p id="f-topics-hint" class="hint">복수 선택 가능 · 선택한 주제에 맞춰 귀사 업무 사례로 실습을 구성합니다.</p>
         <div class="answer">
-          <div id="fieldGroups"></div>
-          <div class="optionGroup" data-field="fieldOther">
-            <p class="optionGroupName">기타</p>
-            <div class="option otherOption">
-              <input id="f-otherChecked" type="checkbox" aria-label="기타 분야 직접 기재">
-              <label for="f-otherChecked">기타:</label>
-              <input id="f-fieldOther" type="text" aria-label="기타 희망 분야" placeholder="직접 입력" maxlength="200">
-            </div>
+          <div class="options optionsGrid" id="topicOptions"></div>
+          <div class="option otherOption" data-field="topicOther" style="margin-top:8px">
+            <input id="f-otherChecked" type="checkbox" aria-label="기타 주제 직접 기재">
+            <label for="f-otherChecked">기타:</label>
+            <input id="f-topicOther" type="text" aria-label="기타 교육 주제" placeholder="직접 입력" maxlength="200">
           </div>
         </div>
       </fieldset>
+
+      <div class="pair">
+        <fieldset class="card" data-field="levels">
+          <legend class="qTitle">희망 수준 (선택)</legend>
+          <p class="hint">직원마다 다르면 모두 골라 주십시오.</p>
+          <div class="answer"><div class="options" id="levelOptions"></div></div>
+        </fieldset>
+        <fieldset class="card" data-field="hours">
+          <legend class="qTitle">희망 교육 시간 (선택)</legend>
+          <p class="hint">한 과정 기준 · 복수 선택 가능</p>
+          <div class="answer"><div class="options" id="hourOptions"></div></div>
+        </fieldset>
+      </div>
     </section>
 
     <!-- 섹션 3 -->
@@ -621,19 +645,29 @@
   const CONTACT_PHONE = '010-8908-5505';
 
   const REGIONS = ['서울특별시','부산광역시','대구광역시','인천광역시','광주광역시','대전광역시','울산광역시','세종특별자치시','경기도','강원특별자치도','충청북도','충청남도','전북특별자치도','전라남도','경상북도','경상남도','제주특별자치도'];
-  const FIELD_GROUPS = [
-    { name: 'AI 공통', items: [['AI 활용 · 운영', 'AI 입문, 업무 자동화, 에이전트, 윤리 · 보안, 성과 관리']] },
-    { name: '직무 공통', items: [
-      ['생산 · 설비 · 안전환경', '생산계획, 교대 실적, 설비보전, 숙련 전수'],
-      ['구매 · 자재 · 물류', '구매, 재고, 출하, 운송'],
-      ['영업 · 고객', '수주, 제안, 고객 문의, 마케팅'],
-      ['경영지원', '기획, 총무, 인사, 재무 · 회계']] },
-    { name: '업종 특화', items: [
-      ['의료기기', '인허가, 품질문서, 임상, 사후관리'],
-      ['식품', 'HACCP(식품안전관리인증), 위생, 원료 이력, 표시 · 법규'],
-      ['자동차부품 · 금속 · 기계', '협력사 품질, 검사, 도면, 견적']] },
+  /*
+   * 선택지 값은 Code.gs · make_docs.js · hwpx 양식과 글자까지 같아야 합니다(쉼표 금지).
+   * 분류 기준: 2027 인키플 사업계획서 v0.2 — 직무는 4-2 '대상 직무', 주제는 4-3 과정군(A~G), 수준은 4-4 로드맵
+   */
+  const TRAINING_EXP = ['처음 참여', '최근 3년 안에 참여', '잘 모름'];
+  const JOBS = [['생산 · 설비'], ['품질'], ['영업 · 구매'], ['경영지원'], ['연구 · 개발'], ['전산 · IT'], ['관리자 · 경영진']];
+  const TOPICS = [
+    ['제조 현장 AI', '작업일지 · 성적서 · 생산계획 · 설비 점검 자동화'],              // A
+    ['사무 업무 자동화', '보고서 · 엑셀 · 회의록, 노코드 자동화(n8n 등)'],             // B
+    ['직무별 AI 활용', '영업 제안서, 인사 · 재무 문서, 고객 응대'],                    // C
+    ['AI 도구 직접 만들기', '바이브코딩, 사내 문서검색(RAG), AI 에이전트'],            // D
+    ['사내 데이터 · 지식 활용', '데이터 분석 · 시각화, 사내 지식베이스'],             // E
+    ['우리 업종 맞춤 과제', '업종 고유의 문서 · 데이터로 실습'],                       // F
+    ['AI 도입 전략 · 과제 발굴', '경영진 워크숍, 부서별 과제 발굴, 사내 확산 리더'],  // A·B·C 워크숍
+    ['직무 기본역량', '원가관리, 품질통계, 일정 · 위험 관리'],                         // G
   ];
-  const FIELDS = FIELD_GROUPS.flatMap(g => g.items.map(i => i[0]));
+  const LEVELS = [
+    ['입문', 'AI를 거의 써 보지 않았음'],
+    ['활용', '일부 쓰고 있고, 업무에 넓히고 싶음'],
+    ['심화', '업무 자동화나 도구 제작까지 원함'],
+  ];
+  const HOURS = [['4시간'], ['8시간'], ['16시간'], ['24시간 이상']];
+  const names = list => list.map(i => i[0]);
 
   const $ = (s, r = document) => r.querySelector(s);
   const form = $('#applyForm');
@@ -688,13 +722,13 @@
     return v;
   }
 
-  $('#fieldGroups').innerHTML = FIELD_GROUPS.map((g, gi) => `
-    <div class="optionGroup">
-      <p class="optionGroupName">${g.name}</p>
-      <div class="options optionsGrid">
-        ${g.items.map(([t, d]) => `<label class="option"><input type="checkbox" name="fields" value="${t}"><span>${t}<small>${d}</small></span></label>`).join('')}
-      </div>
-    </div>`).join('');
+  const optionHtml = (name, type) => ([t, d]) =>
+    `<label class="option"><input type="${type}" name="${name}" value="${t}"><span>${t}${d ? `<small>${d}</small>` : ''}</span></label>`;
+  $('#trainingExpOptions').innerHTML = TRAINING_EXP.map(t => [t]).map(optionHtml('trainingExp', 'radio')).join('');
+  $('#jobOptions').innerHTML = JOBS.map(optionHtml('jobs', 'checkbox')).join('');
+  $('#topicOptions').innerHTML = TOPICS.map(optionHtml('topics', 'checkbox')).join('');
+  $('#levelOptions').innerHTML = LEVELS.map(optionHtml('levels', 'checkbox')).join('');
+  $('#hourOptions').innerHTML = HOURS.map(optionHtml('hours', 'checkbox')).join('');
 
   /* ===== 입력 서식 ===== */
   const digits = v => v.replace(/\D/g, '');
@@ -718,11 +752,13 @@
     const d = digits(e.target.value).replace(/^0+(?=\d)/, '');
     e.target.value = d ? Number(d).toLocaleString('ko-KR') : '';
   }));
-  $('#f-fieldOther').addEventListener('input', e => { if (e.target.value.trim()) $('#f-otherChecked').checked = true; });
+  $('#f-topicOther').addEventListener('input', e => { if (e.target.value.trim()) $('#f-otherChecked').checked = true; });
 
   /* ===== 값 모으기 · 검사 ===== */
   let signature = '';   // data URL (서명 또는 직인)
   let attempted = false;
+
+  const checked = name => [...form.querySelectorAll(`input[name=${name}]:checked`)].map(i => i.value);
 
   function collect() {
     return {
@@ -730,8 +766,9 @@
       address: $('#f-address').value, industry: industryValue(),
       manufacturing: (form.querySelector('input[name=manufacturing]:checked') || {}).value || '',
       employees: $('#f-employees').value, trainees: $('#f-trainees').value,
-      fields: [...form.querySelectorAll('input[name=fields]:checked')].map(i => i.value),
-      otherChecked: $('#f-otherChecked').checked, fieldOther: $('#f-fieldOther').value,
+      trainingExp: (form.querySelector('input[name=trainingExp]:checked') || {}).value || '',
+      jobs: checked('jobs'), topics: checked('topics'), levels: checked('levels'), hours: checked('hours'),
+      otherChecked: $('#f-otherChecked').checked, topicOther: $('#f-topicOther').value,
       agreePrivacy: $('#f-agreePrivacy').checked,
       name: $('#f-name').value, position: $('#f-position').value,
       phone: $('#f-phone').value, email: $('#f-email').value,
@@ -762,9 +799,13 @@
       const v = a[k].replace(/,/g, '').trim();
       if (!v) e[k] = msg; else if (!/^\d+$/.test(v) || Number(v) < 1) e[k] = '1 이상의 숫자로 입력해 주십시오.';
     });
-    if (a.fields.some(f => !FIELDS.includes(f))) e.fields = '희망 분야를 다시 선택해 주십시오.';
-    else if (!a.fields.length && !a.otherChecked) e.fields = '희망 분야를 1개 이상 선택해 주십시오.';
-    if (a.otherChecked && !a.fieldOther.trim()) e.fieldOther = '기타 분야 내용을 입력해 주십시오.';
+    if (!TRAINING_EXP.includes(a.trainingExp)) e.trainingExp = '사업주훈련 참여 경험을 선택해 주십시오.';
+    if (a.jobs.some(f => !names(JOBS).includes(f))) e.jobs = '직무를 다시 선택해 주십시오.';
+    else if (!a.jobs.length) e.jobs = '직무를 1개 이상 선택해 주십시오.';
+    if (a.topics.some(f => !names(TOPICS).includes(f))) e.topics = '교육 주제를 다시 선택해 주십시오.';
+    else if (!a.topics.length && !a.otherChecked) e.topics = '교육 주제를 1개 이상 선택해 주십시오.';
+    if (a.otherChecked && !a.topicOther.trim()) e.topicOther = '기타 주제 내용을 입력해 주십시오.';
+    else if (a.topicOther.trim().length > 200) e.topicOther = '200자 이내로 입력해 주십시오.';
     if (!a.agreePrivacy) e.agreePrivacy = '개인정보 수집 · 이용에 동의해 주셔야 접수할 수 있습니다.';
     if (!a.name.trim()) e.name = '담당자 성명을 입력해 주십시오.'; else if (a.name.trim().length > 50) e.name = '50자 이내로 입력해 주십시오.';
     if (!a.position.trim()) e.position = '직책을 입력해 주십시오.'; else if (a.position.trim().length > 50) e.position = '50자 이내로 입력해 주십시오.';
@@ -988,7 +1029,10 @@
         company: a.company.trim(), bizNo: fmtBizNo(a.bizNo), region: a.region, address: a.address.trim(),
         industry: a.industry.trim(), manufacturing: a.manufacturing,
         employees: Number(a.employees.replace(/,/g, '')), trainees: Number(a.trainees.replace(/,/g, '')),
-        fields: FIELDS.filter(f => a.fields.includes(f)), fieldOther: a.otherChecked ? a.fieldOther.trim() : '',
+        trainingExp: a.trainingExp,
+        jobs: names(JOBS).filter(f => a.jobs.includes(f)), topics: names(TOPICS).filter(f => a.topics.includes(f)),
+        topicOther: a.otherChecked ? a.topicOther.trim() : '',
+        levels: names(LEVELS).filter(f => a.levels.includes(f)), hours: names(HOURS).filter(f => a.hours.includes(f)),
         name: a.name.trim(), position: a.position.trim(), phone: fmtPhone(a.phone), email: a.email.trim(),
         // 서명/직인은 투명 배경 PNG 그대로 보냄 → PC에서 hwpx 양식의 '(직인 또는 서명)' 위에 얹음
         agreePrivacy: a.agreePrivacy, signature: a.signature, website: a.website,
