@@ -47,12 +47,16 @@
   button, input, select { font: inherit; color: inherit; }
   a { color: var(--accent); }
 
-  /* 회신 기한 강조 */
-  .bannerDeadline { margin: 16px 0 0; display: inline-flex; align-items: stretch; border-radius: 8px; overflow: hidden; background: #fff; font-size: 15px; box-shadow: 0 2px 10px #0003; }
-  .bannerDeadline span { background: var(--deadline); color: #fff; font-weight: 700; padding: 7px 12px; }
-  .bannerDeadline strong { color: var(--deadline); font-weight: 800; padding: 7px 14px; }
+  /* 부담 없음 강조 (응답 수 확보가 우선이라 회신 기한보다 앞세움) */
+  .bannerAssure { margin: 16px 0 0; display: inline-flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; border-radius: 8px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 700; padding: 8px 14px; box-shadow: 0 2px 10px #0003; }
+  .bannerAssure span::before, .submitAssure::before { content: "✓"; color: #00A63E; font-weight: 800; margin-right: 6px; }
+  .assure { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; padding: 12px 14px; border: 1px solid #BFEAD0; background: #F1FBF5; border-radius: 8px; color: var(--ink); font-size: 15px; }
+  .assure::before { content: "✓"; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #00A63E; color: #fff; font-size: 13px; font-weight: 800; display: grid; place-items: center; margin-top: 1px; }
+  .assure strong { color: #00873A; }
+  .submitAssure { color: var(--ink); font-weight: 700; }
+  .submitInfo { display: flex; flex-direction: column; gap: 2px; }
   .deadline { display: inline-block; color: var(--deadline); background: #FDECEE; border-radius: 6px; padding: 1px 8px; font-weight: 800; }
-  .deadlineText { color: var(--deadline); font-weight: 800; }
+  .deadlineText { color: var(--muted); font-size: 13px; }
 
   .page { padding: 16px 0 40px; }
   .column { max-width: 770px; margin: 0 auto; padding: 0 12px; }
@@ -253,7 +257,7 @@
     <p class="eyebrow"><strong>2027 참여 의향서 접수</strong><span>중소기업 인재 키움 플러스</span></p>
     <p class="bannerTitle">2027년, 우리 회사 <em>AX 교육</em>을<br>미리 준비하세요</p>
     <p class="highlights"><span>훈련비 <em>최대 95% 환급</em></span><span>귀사 사업장으로 <em>찾아가는 교육</em></span></p>
-    <p class="bannerDeadline"><span>회신 기한</span><strong>2026. 12. 30.(수) 17:00까지</strong></p>
+    <p class="bannerAssure"><span>법적 구속력 없음</span><span>비용 부담 없음</span></p>
 
     <div class="bannerArt" aria-hidden="true">
       <svg viewBox="0 0 300 230">
@@ -343,11 +347,12 @@
       </ol>
     </section>
 
+    <p class="assure"><span>본 의향서는 참여 의사와 교육 수요를 확인하기 위한 것으로, <strong>법적 구속력과 제출에 따른 비용 부담이 없습니다.</strong></span></p>
+
     <div class="description">
       <p class="lead">중소기업 인재 키움 플러스는 한국산업인력공단이 운영하는 정부 지원 훈련 사업입니다.</p>
       <p>중소기업 재직자에게 기업 맞춤형 직무 훈련을 제공하며, 훈련비는 최대 95%까지 환급받을 수 있습니다.</p>
       <p>솔트룩스는 자체 AI 기술과 기업 맞춤형 AX 교육 운영 경험을 바탕으로 2027년 인재 키움 플러스 훈련을 AX(AI 전환) 역량 강화 과정 중심으로 진행할 예정입니다. 사업 선정 시 의향서를 제출한 기업에 교육 훈련 참여 우선권을 드립니다.</p>
-      <p class="notice">본 의향서는 참여 의사와 교육 수요를 확인하기 위한 것으로, 법적 구속력과 제출에 따른 비용 부담이 없습니다.</p>
       <dl class="infoList">
         <div><dt>회신 기한</dt><dd><span class="deadline">2026. 12. 30.(수) 17:00까지</span></dd></div>
         <div><dt>문의</dt><dd>교육 운영사무국 · <a href="mailto:edu@saltlux.com">edu@saltlux.com</a> · <a href="tel:010-8908-5505">010-8908-5505</a></dd></div>
@@ -502,18 +507,17 @@
         </div>
       </fieldset>
 
-      <div class="pair">
-        <fieldset class="card" data-field="levels">
-          <legend class="qTitle">희망 수준 (선택)</legend>
-          <p class="hint">직원마다 다르면 모두 골라 주십시오.</p>
-          <div class="answer"><div class="options" id="levelOptions"></div></div>
-        </fieldset>
-        <fieldset class="card" data-field="hours">
-          <legend class="qTitle">희망 교육 시간 (선택)</legend>
-          <p class="hint">한 과정 기준 · 복수 선택 가능</p>
-          <div class="answer"><div class="options" id="hourOptions"></div></div>
-        </fieldset>
-      </div>
+      <fieldset class="card" data-field="levels">
+        <legend class="qTitle">교육받을 직원들은 현재 AI를 어느 정도 쓰고 있습니까? (선택)</legend>
+        <p class="hint">직원마다 다르면 해당하는 것을 모두 골라 주십시오.</p>
+        <div class="answer"><div class="options" id="levelOptions"></div></div>
+      </fieldset>
+
+      <fieldset class="card" data-field="hours">
+        <legend class="qTitle">희망 교육 시간 (선택)</legend>
+        <p class="hint">한 과정 기준 · 복수 선택 가능</p>
+        <div class="answer"><div class="options optionsGrid" id="hourOptions"></div></div>
+      </fieldset>
     </section>
 
     <!-- 섹션 3 -->
@@ -583,7 +587,7 @@
 
     <div class="submitRow">
       <button type="submit" class="submit" id="submitBtn">제출</button>
-      <span>회신 기한 <strong class="deadlineText">2026. 12. 30.(수) 17:00까지</strong></span>
+      <span class="submitInfo"><span class="submitAssure">제출에 따른 비용 · 의무 없음</span><span class="deadlineText">회신 기한 2026. 12. 30.(수) 17:00까지</span></span>
     </div>
   </form>
 
@@ -661,10 +665,13 @@
     ['AI 도입 전략 · 과제 발굴', '경영진 워크숍, 부서별 과제 발굴, 사내 확산 리더'],  // A·B·C 워크숍
     ['직무 기본역량', '원가관리, 품질통계, 일정 · 위험 관리'],                         // G
   ];
+  // 현재 AI 활용 수준 (사업계획서 4-4 연결: 1·2 초급, 3 중급, 4 중급→고급, 5 고급 · AI 개발 과정)
   const LEVELS = [
-    ['입문', 'AI를 거의 써 보지 않았음'],
-    ['활용', '일부 쓰고 있고, 업무에 넓히고 싶음'],
-    ['심화', '업무 자동화나 도구 제작까지 원함'],
+    ['아직 써 본 적 없음'],
+    ['가끔 궁금한 것을 물어보는 정도', '검색 대신 질문, 번역, 글 요약해서 읽기'],
+    ['업무 결과물을 만들 때 자주 씀', '보고서 · 메일 초안, 엑셀 · 회의록 정리, AI 코딩 도구로 코드 작성'],
+    ['내 업무용 AI 도구를 만들어 쓰고 있음', 'AI 스킬 · 맞춤형 GPT, 자주 쓰는 프롬프트 양식'],
+    ['팀 · 회사가 함께 쓰는 AI 자동화나 서비스를 운영함', '자동화 흐름(n8n 등), 사내 챗봇 · 문서검색, AI 에이전트, 서비스에 AI 기능 탑재'],
   ];
   const HOURS = [['4시간'], ['8시간'], ['16시간'], ['24시간 이상']];
   const names = list => list.map(i => i[0]);
