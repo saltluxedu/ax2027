@@ -48,8 +48,7 @@
   a { color: var(--accent); }
 
   /* 부담 없음 강조 (응답 수 확보가 우선이라 회신 기한보다 앞세움) */
-  .bannerAssure { margin: 16px 0 0; display: inline-flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; border-radius: 8px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 700; padding: 8px 14px; box-shadow: 0 2px 10px #0003; }
-  .bannerAssure span::before, .submitAssure::before { content: "✓"; color: #00A63E; font-weight: 800; margin-right: 6px; }
+  .submitAssure::before { content: "✓"; color: #00A63E; font-weight: 800; margin-right: 6px; }
   .assure { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; padding: 12px 14px; border: 1px solid #BFEAD0; background: #F1FBF5; border-radius: 8px; color: var(--ink); font-size: 15px; }
   .assure::before { content: "✓"; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #00A63E; color: #fff; font-size: 13px; font-weight: 800; display: grid; place-items: center; margin-top: 1px; }
   .assure strong { color: #00873A; }
@@ -257,7 +256,6 @@
     <p class="eyebrow"><strong>2027 참여 의향서 접수</strong><span>중소기업 인재 키움 플러스</span></p>
     <p class="bannerTitle">2027년, 우리 회사 <em>AX 교육</em>을<br>미리 준비하세요</p>
     <p class="highlights"><span>훈련비 <em>최대 95% 환급</em></span><span>귀사 사업장으로 <em>찾아가는 교육</em></span></p>
-    <p class="bannerAssure"><span>법적 구속력 없음</span><span>비용 부담 없음</span></p>
 
     <div class="bannerArt" aria-hidden="true">
       <svg viewBox="0 0 300 230">
@@ -339,7 +337,7 @@
       <h2 id="benefit-title" class="benefitTag">의향서 제출 기업 혜택</h2>
       <ol class="benefitList">
         <li><span class="benefitNum">01</span>
-          <div><strong>AX 상담 및 AI 도입·교육 컨설팅 무상 제공</strong>
+          <div><strong>희망기업 대상 AX 상담 및 AI 도입·교육 컨설팅 무상 제공</strong>
           <p>전문 컨설턴트 1:1 진단 · AX 리포트 제공 · 온·오프라인 가능</p></div></li>
         <li><span class="benefitNum">02</span>
           <div><strong>2027년 AX 교육 훈련 참여 우선권</strong>
@@ -347,7 +345,7 @@
       </ol>
     </section>
 
-    <p class="assure"><span>본 의향서는 참여 의사와 교육 수요를 확인하기 위한 것으로, <strong>법적 구속력과 제출에 따른 비용 부담이 없습니다.</strong></span></p>
+    <p class="assure"><span>본 의향서는 2027년 AX 교육 수요와 참여 의사를 확인하고 교육과정을 개발하기 위한 것으로, <strong>제출하더라도 교육 참여 의무나 비용이 생기지 않습니다.</strong></span></p>
 
     <div class="description">
       <p class="lead">중소기업 인재 키움 플러스는 한국산업인력공단이 운영하는 정부 지원 훈련 사업입니다.</p>
